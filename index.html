@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Essora Linux — Lightweight, Fast, Minimalist</title>
+  <title>Essora Linux — Freedom to Create. Freedom to Explore.</title>
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -11,8 +11,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <meta name="description" content="Essora Linux: lightweight distribution based on Devuan without systemd, focused on performance, simplicity and customization." />
+  <meta name="description" content="Essora Linux: a Devuan-based GNU/Linux distribution without systemd, home of LUVAREK Desktop, Fluxbox2, ROX-Filer2 and the Essora application ecosystem." />
   <meta name="theme-color" content="#6E9B08" />
+  <link rel="alternate" type="application/rss+xml" title="Essora Linux Blog" href="https://www.essora.org/blog/rss.xml">
 
   <style>
     :root{
@@ -166,6 +167,16 @@
       margin-bottom:6px;
     }
 
+    .featured{padding:22px; border-color:rgba(110,155,8,.48); background:linear-gradient(135deg,rgba(110,155,8,.12),rgba(255,255,255,.025))}
+    .featured h2{font-size:28px; margin:6px 0 10px; line-height:1.2}
+    .featured .grid2{align-items:center; gap:20px}
+    .featured p{line-height:1.6; margin:8px 0}
+    .featured-shot{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px}
+    .eyebrow{color:#b9d982; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase}
+    .project-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; font-size:13px; font-weight:700}
+    .project-links a{color:#c1de91}
+    .checksum{overflow-wrap:anywhere; line-height:1.6}
+    .tile.link:focus-visible,.btn:focus-visible,.nav a:focus-visible,.project-links a:focus-visible{outline:2px solid #b9d982; outline-offset:3px}
     footer{margin-top:18px; padding-top:14px; border-top:1px solid var(--line)}
     .small{font-size:12px}
 
@@ -183,13 +194,14 @@
       <div class="logo" aria-hidden="true"><img src="essora-logo.png" alt="" /></div>
       <div>
         <div class="brandName">Essora Linux</div>
-        <div class="brandTag">Lightweight · Fast · Minimalist</div>
+        <div class="brandTag">Freedom to Create. Freedom to Explore.</div>
       </div>
     </a>
 
     <nav class="nav" aria-label="Main navigation">
       <a href="#downloads">Downloads</a>
       <a href="#editions">Editions</a>
+      <a href="#projects">Projects</a>
       <a href="#docs">Docs</a>
       <a href="#blog">Blog</a>
       <a href="#community">Community</a>
@@ -198,22 +210,41 @@
 
   <main id="home" class="wrap">
     <section class="hero">
-      <h1>A system built for performance and simplicity</h1>
+      <h1>A desktop you can make your own</h1>
       <p>
-        Essora Linux is a distribution focused on being lightweight and practical,
-        ideal for modest hardware and for those who enjoy customization.
-        Based on Devuan, without systemd.
+        Essora GNU/Linux is a systemd-free distribution based on Devuan Excalibur,
+        focused on performance, simplicity and customization. The Essora Project also
+        develops independent desktop software, including LUVAREK, Fluxbox2 and
+        the ROX-Filer2 file managers, for Essora and the wider GNU/Linux community.
       </p>
 
       <div class="cta">
         <a class="btn" href="#downloads">Download</a>
-        <a class="btn ghost" href="#docs">View documentation</a>
+        <a class="btn ghost" href="#projects">Explore our projects</a>
       </div>
 
       <div class="stats">
-        <div class="stat"><div class="k">Base</div><div class="v">Devuan</div></div>
+        <div class="stat"><div class="k">Base</div><div class="v">Devuan Excalibur</div></div>
         <div class="stat"><div class="k">Focus</div><div class="v">Performance</div></div>
         <div class="stat"><div class="k">Init</div><div class="v">No systemd</div></div>
+        <div class="stat"><div class="k">Display</div><div class="v">X11 / XLibre</div></div>
+      </div>
+    </section>
+
+    <section id="luvarek" class="card featured">
+      <div class="grid2">
+        <div>
+          <div class="eyebrow">Featured project · Beta available</div>
+          <h2>LUVAREK Desktop Environment</h2>
+          <p class="muted">An independent desktop environment built from scratch in C++ and Qt6 by the Essora Project. Its own window manager, configurable panel, application menus, global themes and Luvarek Studio work together with ROX-Filer2-Qt.</p>
+          <p class="muted">Designed for X11 and XLibre, with the goal of running on other GNU/Linux distributions as well. Try the first Essora Eos Luvarek beta ISO.</p>
+          <div class="dl">
+            <a class="btn" href="https://sourceforge.net/projects/essora/files/Excalibur/Essora_Eos_Luvarek_beta-20261202_0158.iso" target="_blank" rel="noopener noreferrer">Download Luvarek Beta ISO</a>
+            <a class="btn ghost" href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html">Discover LUVAREK</a>
+          </div>
+          <div class="project-links"><a href="https://github.com/josejp2424/luvarek-desktop" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
+        </div>
+        <a href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html"><img class="featured-shot" src="/blog/screenshots/luvarek/luvarek.png" alt="LUVAREK Desktop running on Essora Eos" width="1473" height="830" fetchpriority="high"></a>
       </div>
     </section>
 
@@ -230,9 +261,9 @@
       <article class="card">
         <h2>Approach</h2>
         <ul class="muted">
-          <li>Lightweight editions such as Openbox, JWM and Fluxbox.</li>
-          <li>Full editions depending on each release.</li>
-          <li>Community and support via Telegram and Discourse.</li>
+          <li>Independent desktop projects and lightweight editions.</li>
+          <li>Native GTK3 and Qt6 applications, with flexible desktop integration.</li>
+          <li>Open development, documentation and community feedback.</li>
         </ul>
       </article>
     </section>
@@ -240,31 +271,100 @@
     <section id="downloads" class="card">
       <h2>Downloads</h2>
       <p class="muted">
-        ISOs and updates are hosted on SourceForge. This is the official link:
+        Official Essora ISOs and package updates are hosted on SourceForge. Choose the edition that suits your workflow.
       </p>
 
+      <div class="note">
+        <strong>Essora Eos Luvarek Beta — December 2, 2026</strong>
+        <p class="muted">64-bit · Devuan Excalibur · XLibre / X11. This beta is intended for testing.</p>
+        <div class="dl"><a class="btn" href="https://sourceforge.net/projects/essora/files/Excalibur/Essora_Eos_Luvarek_beta-20261202_0158.iso" target="_blank" rel="noopener noreferrer">Download ISO</a><a class="btn ghost" href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html">Full release article</a></div>
+        <p class="small muted checksum">MD5: <code>3c9134cd0e0795a4304ecbdc413c92e0</code></p>
+      </div>
       <div class="dl">
-        <a class="btn" target="_blank" rel="noreferrer" href="https://sourceforge.net/projects/essora/">Download from SourceForge</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://sourceforge.net/projects/essora/">All ISOs on SourceForge</a>
         <a class="btn ghost" target="_blank" rel="noreferrer" href="https://www.essora.org/blog/">Essora Blog</a>
       </div>
     </section>
 
     <section id="editions" class="card">
-      <h2>Editions</h2>
-      <div class="grid3">
+      <h2>Desktop editions</h2>
+      <p class="muted">Explore the Essora Eos desktops featured in recent releases.</p>
+      <div class="grid2">
+        <a class="tile link" href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html">
+          <div class="post-meta">Beta · Qt6</div>
+          <h3>LUVAREK</h3>
+          <p>Essora's independent C++/Qt6 desktop environment, with its own window manager, panel, menus, configuration center and Studio tools.</p>
+        </a>
+        <a class="tile link" href="/blog/posts/2026-11-23-essora-eos-fluxbox2-xlibre-en.html">
+          <div class="post-meta">GTK3 · XLibre</div>
+          <h3>Fluxbox2</h3>
+          <p>A lightweight Essora fork of Fluxbox with GTK3 window decorations, an integrated panel, configurable application menus, Picom and Desklet.</p>
+        </a>
+        <a class="tile link" href="/blog/posts/2026-10-21-essora-eos-sonicde-xlibre-en.html">
+          <div class="post-meta">Qt6 · XLibre</div>
+          <h3>SonicDE</h3>
+          <p>A Qt-based desktop edition with ROX-Filer2-Qt for file management and desktop integration.</p>
+        </a>
         <div class="tile">
-          <h3>Openbox / JWM / Fluxbox</h3>
-          <p>Lightweight editions ideal for low consumption, speed and modest machines.</p>
-        </div>
-        <div class="tile">
-          <h3>KDE</h3>
-          <p>A modern desktop experience with integrated tools and a complete workflow.</p>
-        </div>
-        <div class="tile">
-          <h3>Minimal</h3>
-          <p>A solid base for remastering, testing and creating your own Essora respin.</p>
+          <div class="post-meta">Lightweight desktops</div>
+          <h3>JWM / LXDE</h3>
+          <p>Lightweight desktop options for users who prefer a traditional, compact environment. See SourceForge for available images.</p>
         </div>
       </div>
+      <div class="dl"><a class="btn ghost" href="https://sourceforge.net/projects/essora/files/" target="_blank" rel="noopener noreferrer">Browse all available editions</a></div>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Essora Project — open source software</h2>
+      <p class="muted">Desktop environments, file managers and tools developed as separate projects, with source code available on GitHub.</p>
+      <div class="grid2">
+        <article class="tile">
+          <div class="post-meta">Desktop environment · C++ / Qt6</div>
+          <h3>LUVAREK Desktop</h3>
+          <p>Independent desktop for X11, with window snapping, workspaces, global themes, configurable menus, notifications and Luvarek Studio.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/luvarek-desktop" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html">Full presentation</a></div>
+        </article>
+        <article class="tile">
+          <div class="post-meta">Window manager · GTK3</div>
+          <h3>Fluxbox2</h3>
+          <p>An actively developed Fluxbox fork with GTK3 theming, integrated panel, customizable menus and desktop settings. A lightweight alternative to a full desktop environment.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/fluxbox2" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://github.com/josejp2424/fluxbox2-config" target="_blank" rel="noopener noreferrer">Configuration tool</a></div>
+        </article>
+        <article class="tile">
+          <div class="post-meta">File manager · GTK3</div>
+          <h3>ROX-Filer2</h3>
+          <p>A modernized ROX-Filer with GTK3, file management, desktop pinboard, storage device integration and customizable appearance.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/ROX-Filer2" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+        </article>
+        <article class="tile">
+          <div class="post-meta">File manager · Qt6</div>
+          <h3>ROX-Filer2-Qt</h3>
+          <p>A Qt6 file manager and desktop layer with wallpaper, desktop icons, mounted drives and native Qt theme integration. An essential part of LUVAREK, developed as a separate project.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/Rox-Filer2-QT" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+        </article>
+        <article class="tile">
+          <div class="post-meta">Desktop customization</div>
+          <h3>Luvarek Theme Creator</h3>
+          <p>Create and customize Luvarek themes, using GTK3 colors as a starting point for matching Qt6 palettes.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+        </article>
+        <article class="tile">
+          <div class="post-meta">Multimedia · Qt6</div>
+          <h3>Luvarek Studio</h3>
+          <p>Screen capture, desktop recording and video narration in a native Qt6 interface. Included in LUVAREK Desktop, with optional text-to-speech engines.</p>
+          <div class="project-links"><a href="https://github.com/josejp2424/luvarek-desktop" target="_blank" rel="noopener noreferrer">LUVAREK source code</a><a href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html#studio">Studio overview</a></div>
+        </article>
+      </div>
+      <h2 style="margin-top:22px">Essora applications</h2>
+      <div class="grid3">
+        <div class="tile"><h3>Essora Browser</h3><p>Firefox/Gecko-based browser adapted for Essora.</p></div>
+        <div class="tile"><h3>Essora Office</h3><p>Writer, spreadsheets, slides, drawing and PDF tools in a single suite.</p></div>
+        <div class="tile"><h3>Essora Editor</h3><p>A graphical editor built around Neovim.</p></div>
+        <div class="tile"><h3>Essora Store</h3><p>Software management for DEB, Flatpak and AppImage.</p></div>
+        <div class="tile"><h3>Essora VM</h3><p>A graphical frontend for QEMU virtual machines.</p></div>
+        <div class="tile"><h3>Essora Installer</h3><p>Graphical installation of Essora on compatible systems.</p></div>
+      </div>
+      <div class="dl"><a class="btn ghost" href="https://github.com/josejp2424" target="_blank" rel="noopener noreferrer">Explore all GitHub projects</a></div>
     </section>
 
     <section id="docs" class="card">
@@ -272,7 +372,7 @@
       <div class="grid2">
         <div class="tile">
           <h3>Installation</h3>
-          <p>Guided setup using <b>Essora Install</b> — simple and friendly for new users, PCs and virtual machines.</p>
+          <p>Guided setup using <b>Essora Installer</b> — simple and friendly for new users, PCs and virtual machines.</p>
         </div>
         <div class="tile">
           <h3>Remaster</h3>
@@ -282,27 +382,28 @@
     </section>
 
     <section id="blog" class="card">
-      <h2>Blog</h2>
-      <p class="muted">
-        News, releases, development notes and updates about Essora Linux.
-      </p>
-
+      <h2>Latest news</h2>
+      <p class="muted">Release announcements, development notes and updates from the Essora Project.</p>
       <div class="grid2">
-        <article class="tile">
-          <div class="post-meta">Release notes</div>
-          <h3>Essora Eos essora 1.4 K7</h3>
-          <p>Lightweight edition based on Devuan, OpenRC, XLibre and the Essora toolset.</p>
-        </article>
-
-        <article class="tile">
-          <div class="post-meta">Development</div>
-          <h3>EssoraFM Desktop</h3>
-          <p>EssoraFM is being developed as a file manager and desktop manager for Essora.</p>
-        </article>
+        <a class="tile link" href="/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html">
+          <div class="post-meta">December 2, 2026 · Beta release</div>
+          <h3>Introducing LUVAREK Desktop — Essora Eos Beta</h3>
+          <p>A full presentation of the independent desktop environment, with screenshots, a video tour and the beta ISO download.</p>
+        </a>
+        <a class="tile link" href="/blog/posts/2026-11-23-essora-eos-fluxbox2-xlibre-en.html">
+          <div class="post-meta">November 23, 2026 · Release notes</div>
+          <h3>Essora Eos Fluxbox2 XLibre</h3>
+          <p>GTK3 themes, an integrated panel, redesigned application menus and updates to the Essora applications.</p>
+        </a>
+        <a class="tile link" href="/blog/posts/2026-10-21-essora-eos-sonicde-xlibre-en.html">
+          <div class="post-meta">October 21, 2026 · Release notes</div>
+          <h3>Essora Eos SonicDE and XLibre</h3>
+          <p>A Qt-based desktop with ROX-Filer2-Qt integration.</p>
+        </a>
       </div>
-
       <div class="dl">
-        <a class="btn ghost" href="/blog/">Open blog</a>
+        <a class="btn" href="/blog/">Open blog</a>
+        <a class="btn ghost" href="/blog/rss.xml">RSS Feed</a>
       </div>
     </section>
 
@@ -315,7 +416,7 @@
         </a>
         <a class="tile link" target="_blank" rel="noreferrer" href="https://t.me/essoralinux">
           <h3>Telegram</h3>
-          <p>News, release notes, dev</p>
+          <p>News, releases and discussion with the Essora community.</p>
         </a>
         <a class="tile link" target="_blank" rel="noreferrer" href="https://github.com/josejp2424">
           <h3>GitHub</h3>
@@ -325,7 +426,7 @@
     </section>
 
     <footer>
-      <div class="muted small">© <span id="y"></span> Essora Linux · maintained by Essora Team</div>
+      <div class="muted small">© <span id="y"></span> Essora Project · Freedom to Create. Freedom to Explore.</div>
     </footer>
   </main>
 
