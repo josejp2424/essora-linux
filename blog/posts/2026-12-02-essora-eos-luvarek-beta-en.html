@@ -138,18 +138,18 @@
   </nav>
 </header>
 <section class="section" id="project">
-<h2>Why I started working on Luvarek</h2>
-<p>For a long time I've wanted Essora to have its own desktop environment. I've worked on several window managers and the tools around them, but I wanted to try something different this time: build a desktop from the ground up, with its own window manager, panel, application menu and configuration center.</p>
+<h2>How Luvarek began</h2>
+<p>For a long time, one of the goals of the Essora Project has been to develop its own desktop environment. After working on several window managers and their surrounding tools, the project took a different approach with Luvarek: building a desktop from the ground up, with its own window manager, panel, application menu and configuration center.</p>
 <p><strong>LUVAREK is an independent desktop environment developed by Essora Project.</strong> It is not a fork of Fluxbox, JWM, KDE or another desktop. The current implementation uses C++20, Qt6 and XCB, and runs on X11, including XLibre. Native Wayland support is not part of this release.</p>
-<p>One of the pieces I was missing was a file manager that could also handle the desktop. Developing ROX-Filer2-Qt gave me a way to bring file management, desktop icons, wallpaper and storage devices into the same desktop experience.</p>
-<div class="callout"><p>Luvarek began as a project for Essora, but I don't want it to be limited to Essora. I'd like it to be useful on other Linux distributions as well.</p></div>
+<p>One of the missing pieces was a file manager that could also handle the desktop. The development of ROX-Filer2-Qt brought file management, desktop icons, wallpaper and storage devices into the same desktop experience.</p>
+<div class="callout"><p>Luvarek began as a project for Essora, but it is not intended to be limited to Essora. The goal is to make it available to other Linux distributions as well.</p></div>
 <figure class="fullshot">
       <a class="shot" href="/blog/screenshots/luvarek/luvarek.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek desktop with its About window">
         <img src="/blog/screenshots/luvarek/luvarek.png" alt="Luvarek desktop with its About window" width="1473" height="830" loading="lazy" decoding="async">
       </a>
       <figcaption>Luvarek running on Essora Eos, with its About window and integrated desktop components.</figcaption>
     </figure>
-<p>The beta ISO brings these pieces together in a bootable Essora Eos system based on Devuan Excalibur. This is still an early release, and there is plenty of work ahead. I wanted to share it now so people can try the desktop and tell me what works and what needs attention.</p>
+<p>The beta ISO brings these pieces together in a bootable Essora Eos system based on Devuan Excalibur. This is still an early release, and there is plenty of work ahead. The beta is being made available so users can try the desktop and share feedback on what works and what needs attention.</p>
 </section>
 <section class="section" id="windows">
 <h2>A window manager that is part of the desktop</h2>
@@ -188,7 +188,7 @@
       <figcaption>Fine-tune Qt and GTK appearance, icons and mouse pointers.</figcaption>
     </figure>
 </div>
-<p>I've also developed a separate tool called <a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">Luvarek Theme Creator</a>. It can import colors from an existing GTK3 theme and use them as a starting point for a matching Qt6 palette. This is particularly useful when adapting Luvarek to the appearance of another distribution.</p>
+<p>The Essora Project also provides a separate tool called <a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">Luvarek Theme Creator</a>. It can import colors from an existing GTK3 theme and use them as a starting point for a matching Qt6 palette. This is particularly useful when adapting Luvarek to the appearance of another distribution.</p>
 </section>
 <section class="section" id="panel">
 <h2>A panel you can make your own</h2>
@@ -220,7 +220,7 @@
 </section>
 <section class="section" id="menus">
 <h2>Different application menus for different ways of working</h2>
-<p>I didn't want to restrict the desktop to one menu layout. Luvarek now includes a visual gallery of 17 built-in menu presets, including compact and classic layouts, a Windows-inspired Start menu and a redesigned Panoramic menu.</p>
+<p>Rather than limiting the desktop to a single menu layout, Luvarek now includes a visual gallery of 17 built-in menu presets, including compact and classic layouts, a Windows-inspired Start menu and a redesigned Panoramic menu.</p>
 <p>Search, categories, favorites and application shortcuts are available in the menu layouts that support them. Menu dimensions and icon sizes can be adjusted independently, and the visual gallery lets you choose a design without having to launch every menu just to see how it looks.</p>
 <figure class="fullshot">
       <a class="shot" href="/blog/screenshots/luvarek/menu.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Application menu open on the Essora desktop">
@@ -251,7 +251,7 @@
 <section class="section" id="session">
 <h2>Widgets, monitors and everyday session controls</h2>
 <p>Luvarek includes a configurable desktop widget that can display the time, date, processor and memory usage, and optional local weather. You can choose a design, position it on the desktop and customize its colors. Weather updates require a network connection.</p>
-<p>Picom is integrated as an optional X11 compositor for effects such as shadows and rounded corners. Both the widget and Picom can be disabled from the configuration center. I want users to be able to keep only the features they need.</p>
+<p>Picom is integrated as an optional X11 compositor for effects such as shadows and rounded corners. Both the widget and Picom can be disabled from the configuration center. The goal is to let users keep only the features they need.</p>
 <figure class="fullshot">
       <a class="shot" href="/blog/screenshots/luvarek/widgets.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Desktop widget configuration and live desktop widget">
         <img src="/blog/screenshots/luvarek/widgets.png" alt="Desktop widget configuration and live desktop widget" width="1475" height="823" loading="lazy" decoding="async">
@@ -308,7 +308,7 @@
 </section>
 <section class="section" id="studio">
 <h2>Luvarek Studio — screenshots, recording and narration</h2>
-<p>While working on the desktop I also wanted a simple way to record demonstrations of it. That led to <strong>Luvarek Studio</strong>, a Qt6 interface bringing three tools together: screenshots, desktop recording and video narration.</p>
+<p>The need for a simple way to record desktop demonstrations led to <strong>Luvarek Studio</strong>, a Qt6 interface bringing three tools together: screenshots, desktop recording and video narration.</p>
 <h3>Screenshots</h3><p>Capture the whole screen, a window or a selected area, with options for a delay, preview, saving in PNG format and copying to the clipboard. Keyboard shortcuts are available too, including Print Screen.</p>
 <figure class="fullshot">
       <a class="shot" href="/blog/screenshots/luvarek/screenshot.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek Studio screenshot tab showing capture controls and preview area">
@@ -331,19 +331,19 @@
       </a>
       <figcaption>Narrator: video preview, script, voice settings and the narration timeline.</figcaption>
     </figure>
-<div class="callout"><p>The video at the beginning of this article is an example of the workflow: I recorded it with Luvarek Studio and generated the narration using the same tools.</p></div>
+<div class="callout"><p>The video at the beginning of this article demonstrates the workflow: it was recorded with Luvarek Studio, and the narration was generated using the same tools.</p></div>
 </section>
 <section class="section" id="other-distros">
 <h2>Luvarek outside Essora</h2>
-<p>One of the things I'm most curious about is how Luvarek behaves on other Linux systems. Sofiya from the Puppy Linux community has already shared screenshots of it running on Manjaro with Qt 6.12.0. It was really nice to see the desktop running outside my own distribution.</p>
-<p>There is also interest in bringing Luvarek to Void Linux and KLV. I've been talking with rockedge and Sofiya about this. Native Void packaging is still a work in progress, and I'd like to learn from developers who have more experience with that system.</p>
+<p>An important part of Luvarek’s development is understanding how it behaves on other Linux systems. Sofiya from the Puppy Linux community has already shared screenshots of it running on Manjaro with Qt 6.12.0. It is encouraging to see the desktop running outside Essora.</p>
+<p>There is also interest in bringing Luvarek to Void Linux and KLV. The Essora Project has been discussing this with rockedge and Sofiya. Native Void packaging is still a work in progress, and contributions from developers familiar with that system are welcome.</p>
 <p>The source includes a dependency helper for Essora, Debian, Devuan and Void Linux. Essora can use its own Qt6 SDK, while other distributions can build against their native Qt6 libraries. This does not mean every distribution has been fully tested yet.</p>
 <div class="project-links"><a href="https://github.com/josejp2424/luvarek-desktop" target="_blank" rel="noopener noreferrer">Luvarek Desktop source on GitHub</a><a href="https://github.com/josejp2424/Rox-Filer2-QT" target="_blank" rel="noopener noreferrer">ROX-Filer2-Qt</a><a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">Theme Creator</a><a href="https://forum.puppylinux.com/viewtopic.php?p=181035#p181035" target="_blank" rel="noopener noreferrer">Sofiya's forum post</a></div>
 </section>
 <section class="section" id="download">
 <h2>Try Essora Eos Luvarek Beta</h2>
-<p>This ISO is a chance to explore Luvarek as part of a complete Essora Eos system. It is a beta, not a finished desktop release. If you try it, I'd be interested in hearing about how it works on your hardware, what you like and what you think could be improved.</p>
-<p>For me, this is the beginning of a new direction for Essora, and also a separate desktop project that I hope can grow beyond Essora itself.</p>
+<p>This ISO is a chance to explore Luvarek as part of a complete Essora Eos system. It is a beta, not a finished desktop release. Feedback is welcome, especially on hardware compatibility, the desktop experience and areas that could be improved.</p>
+<p>This release marks the beginning of a new direction for Essora and for Luvarek as an independent desktop project intended to grow beyond the distribution itself.</p>
 <div class="download">
   <h2>Download Essora Eos Luvarek Beta</h2>
   <p>Devuan Excalibur-based · 64-bit · XLibre / X11 · December 2, 2026</p>
@@ -352,7 +352,7 @@
   <p><strong>MD5 checksum</strong></p>
   <code class="hash">3c9134cd0e0795a4304ecbdc413c92e0</code>
   <p class="note">You can compare this checksum against the downloaded ISO using <code>md5sum</code>. It is provided to check the integrity of the download, not as a cryptographic signature.</p>
-  <p class="note">As this is a beta, I recommend testing it before using it as your main system and keeping backups of important files.</p>
+  <p class="note">As this is a beta, the Essora Project recommends testing it before using it as your main system and keeping backups of important files.</p>
 </div>
 </section>
 <footer class="closing">
