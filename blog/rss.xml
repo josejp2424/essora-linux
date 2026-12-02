@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Essora Linux Blog</title>
+    <link>https://www.essora.org/blog/</link>
+    <description>Official Essora Linux news, releases and development updates.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.essora.org/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Introducing LUVAREK Desktop — Essora Eos Beta</title>
+      <link>https://www.essora.org/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html</link>
+      <description>Introducing LUVAREK, an independent desktop environment developed from scratch in C++ and Qt6 by the Essora Project. Featuring its own window manager, a customizable panel, multiple application menu layouts, global themes, GTK3 and Qt6 integration, desktop widgets, and Picom support. LUVAREK also integrates ROX-Filer2-QT and introduces Luvarek Studio, a tool for screen capture, desktop recording, and video narration. This first Essora Eos Luvarek beta is based on Devuan Excalibur and XLibre, offering an early look at a new desktop environment designed to work beyond Essora. Includes a full video demonstration, screenshots, and ISO download.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-12-02-essora-eos-luvarek-beta-en.html</guid>
+    </item>
+    <item>
+      <title>Essora Eos Fluxbox2 XLibre — A New Generation</title>
+      <link>https://www.essora.org/blog/posts/2026-11-23-essora-eos-fluxbox2-xlibre-en.html</link>
+      <description>Essora Eos Fluxbox2 introduces a redesigned lightweight desktop built on Devuan Excalibur and XLibre. This new version of Fluxbox2 uses GTK3 themes for window decorations and includes a redesigned panel, a customizable Windows 11-style application menu, and integrated Picom and Desklet support. The edition also brings Essora Browser 159.0, improvements to Essora Office, a rewritten Essora Editor powered by Neovim, and an updated Essora Store supporting DEB, Flatpak and AppImage. New tools such as Essora VM and MagDock complete the desktop experience.</description>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-11-23-essora-eos-fluxbox2-xlibre-en.html</guid>
+    </item>
+    <item>
+      <title>Essora Eos SonicDE and Xlibre</title>
+      <link>https://www.essora.org/blog/posts/2026-10-21-essora-eos-sonicde-xlibre-en.html</link>
+      <description>Essora Eos SonicDE is a modern GNU/Linux desktop edition developed by the Essora developed by the EssoraE's Qt6-based desktop environment with the XLibre display server. Built on an independent system foundation using Devuan Excalibur packages, it offers a customizable and integrated desktop experience. Instead of Dolphin, Essora includes an enhanced, lightweight ROX-Filer2 Qt file manager, with improved functionality and configurable desktop drive icons that can also be hidden for a clean, minimalist workspace.</description>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-10-21-essora-eos-sonicde-xlibre-en.html</guid>
+    </item>
+    <item>
+      <title>Essora Eos Fluxbox</title>
+      <link>https://www.essora.org/blog/posts/2026-09-23-essora-eos-fluxbox-xlibre-en.html</link>
+      <description>Fluxbox2 is a lightweight window manager based on Fluxbox, created by the Essora Project for the Essora ecosystem. It maintains the lightweight philosophy and familiar structure of Fluxbox while introducing FluxboxConfig, GTK3-based integration, the dynamic PyMenu application menu and ROX-Filer2 support for desktop and file management.</description>
+      <pubDate>Wed, 23 Sep 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-09-23-essora-eos-fluxbox-xlibre-en.html</guid>
+    </item>
+    <item>
+      <title>EssoraPup64</title>
+      <link>https://www.essora.org/blog/posts/2026-07-12-essorapup64.html</link>
+      <description>EssoraWM is a lightweight window manager based on JWM 2.4.7, created for the Essora ecosystem. It maintains the original JWM structure and compatibility while introducing task previews, cleaner panel behavior, integrated wallpaper management, ROX desktop support and modern Essora integration.</description>
+      <pubDate>Mon, 25 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-07-12-essorapup64.html</guid>
+    </item>
+    <item>
+      <title>EssoraWM 0.1</title>
+      <link>https://www.essora.org/blog/posts/2026-05-25-essorawm-0.1.html</link>
+      <description>EssoraWM is a lightweight window manager based on JWM 2.4.7, created for the Essora ecosystem. It maintains the original JWM structure and compatibility while introducing task previews, cleaner panel behavior, integrated wallpaper management, ROX desktop support and modern Essora integration.</description>
+      <pubDate>Mon, 25 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-25-essorawm-0.1.html</guid>
+    </item>
+    <item>
+      <title>Essora Eos Essora 1.4 K7</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-eos-essora-1.4-k7.html</link>
+      <description>New ISO release built around the Essora Desktop experience, powered by EssoraFM on JWM/X11, with Devuan, OpenRC, Kernel 7 and the native Essora toolset.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-eos-essora-1.4-k7.html</guid>
+    </item>
+    <item>
+      <title>Essora Eos LXDE K7</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-lxde-edition.html</link>
+      <description>A lightweight Essora edition based on Devuan, OpenRC, XLibre and Kernel 7, featuring the new Essora Panel, a fork of LXPanel integrated with Pymenu, along with the native Essora toolset.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-lxde-edition.html</guid>
+    </item>
+    <item>
+      <title>EssoraFM 0.4.26-2</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essorafm-0.4.26-1.html</link>
+      <description>Core Essora file manager and desktop layer, with wallpaper management, desktop icons, mounted drives, previews, network support and EssoraFM Picom integration for shadows, rounded corners and transparency.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essorafm-0.4.26-1.html</guid>
+    </item>
+    <item>
+      <title>Essora Installer</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-installer.html</link>
+      <description>Graphical installation tool for Essora Linux, with BIOS and UEFI support, rsync-based system installation, user setup and automatic GRUB configuration.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-installer.html</guid>
+    </item>
+    <item>
+      <title>Essora Store 4.3-1</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-store-4.2-1.html</link>
+      <description>Changelog for Essora Store 4.3-1, with improved AppImage support, per-app icons, faster catalog updates and fixes for the AppImage tab.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-store-4.2-1.html</guid>
+    </item>
+    <item>
+      <title>Oply 2.2-1</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-oply-2.2-1.html</link>
+      <description>Integrated multimedia suite for Essora Linux featuring audio playback, YouTube downloads, IPTV support, Internet radio and MPV-powered video playback.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-oply-2.2-1.html</guid>
+    </item>
+    <item>
+      <title>Essora Firewall 2.1.6</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-firewall-2.1.6.html</link>
+      <description>Official release of Essora Firewall, a lightweight and user-friendly security tool for managing network traffic inside Essora Linux.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-firewall-2.1.6.html</guid>
+    </item>
+    <item>
+      <title>Essora VPN 1.2.1</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-vpn-1.2.1.html</link>
+      <description>Official release of Essora VPN, a lightweight privacy-focused tool integrated with Essora Linux and built around the Riseup VPN network.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-vpn-1.2.1.html</guid>
+    </item>
+    <item>
+      <title>Essora CPUFreq 1.2-1</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-cpufreq-1.2-1.html</link>
+      <description>CPU frequency and temperature manager for Essora Linux, with governor control, per-core settings, real-time monitoring and GTK3 integration.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-cpufreq-1.2-1.html</guid>
+    </item>
+    <item>
+      <title>Lumivio</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-lumivio.html</link>
+      <description>Screen capture and recording tool for Essora Linux, with screenshots, GIF creation, desktop video recording and a lightweight GTK3 interface.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-lumivio.html</guid>
+    </item>
+    <item>
+      <title>Essora VM</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essora-vm.html</link>
+      <description>Lightweight virtual machine manager for Essora Linux, built with Python3 and GTK3, with QEMU/KVM support and architecture profiles for amd64, ARM, AArch64 and RISC-V.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essora-vm.html</guid>
+    </item>
+    <item>
+      <title>EssoraKB — Graphical Kernel Builder</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-essorakb.html</link>
+      <description>A graphical tool for building custom Linux kernels on Essora Linux, with DOTconfig profiles, ccache support, automatic and interactive compilation modes, and ready-to-install Debian packages.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-essorakb.html</guid>
+    </item>
+    <item>
+      <title>Welcome to the Essora Blog</title>
+      <link>https://www.essora.org/blog/posts/2026-05-16-welcome-to-essora-blog.html</link>
+      <description>A new place for publishing Essora Linux announcements, screenshots, development notes and project updates.</description>
+      <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://www.essora.org/blog/posts/2026-05-16-welcome-to-essora-blog.html</guid>
+    </item>
+  </channel>
+</rss>
