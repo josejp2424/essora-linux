@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="description" content="Introducing LUVAREK Desktop Environment, an independent C++ and Qt6 desktop for Linux, and the Essora Eos Luvarek beta ISO. Explore the desktop, ROX-Filer2-Qt, themes, menus, panel and Luvarek Studio.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Introducing LUVAREK Desktop — Essora Eos Beta">
+  <meta property="og:description" content="A first look at an independent Qt6 desktop environment, its configuration tools, integrated Studio and the Essora Eos beta ISO.">
+  <meta property="og:image" content="https://essora.org/blog/screenshots/luvarek/luvarek.png">
+  <meta property="article:published_time" content="2026-12-02">
+  <title>Introducing LUVAREK Desktop — Essora Eos Beta</title>
+  <style>
+    :root {
+      --bg: #090e12;
+      --card: #101a21;
+      --surface: #14222d;
+      --text: #e8f0ee;
+      --muted: #a3b5b9;
+      --accent: #a7ce54;
+      --accent-deep: #217b59;
+      --border: #263840;
+      --shadow: 0 18px 52px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% -100px, rgba(43,106,78,.20), transparent 530px),
+                  linear-gradient(180deg, #070c10, var(--bg) 24%, #0c1418);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.73;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #cff68c; }
+    .wrap { max-width: 1070px; margin: 0 auto; padding: 34px 21px 65px; }
+    article {
+      padding: 40px clamp(20px, 4vw, 58px) 46px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: rgba(15,24,31,.92);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { margin: 0 0 12px; color: var(--accent); font-weight: 700; font-size: .84rem; letter-spacing: .10em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: clamp(2.1rem, 5.8vw, 3.5rem); font-weight: 780; line-height: 1.13; letter-spacing: -.035em; }
+    h1 span { color: var(--accent); }
+    h2 { margin: 0 0 15px; color: var(--accent); line-height: 1.3; font-size: clamp(1.45rem, 3vw, 1.92rem); letter-spacing: -.025em; }
+    h3 { margin: 0 0 10px; font-size: 1.16rem; line-height: 1.35; color: #eaf6ef; }
+    p { margin: 0 0 17px; }
+    .lead { color: #d7e4e2; font-size: 1.18rem; line-height: 1.65; max-width: 850px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 21px 0 26px; }
+    .tag { display: inline-block; border-radius: 999px; border: 1px solid #2a4640; background: #172a2a; color: #cae6d5; padding: 5px 11px; font-size: .81rem; line-height: 1.5; }
+    .hero, figure { margin: 0; }
+    .shot { display: block; border-radius: 15px; overflow: hidden; background: #0a1820; border: 1px solid var(--border); box-shadow: 0 10px 29px rgba(0,0,0,.20); }
+    .shot img { display: block; width: 100%; height: auto; transition: transform .2s ease; }
+    .shot:hover img { transform: scale(1.008); }
+    figcaption { font-size: .88rem; color: var(--muted); line-height: 1.6; padding: 9px 3px 0; }
+    .hero figcaption { padding-top: 12px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 7px 15px; margin: 25px 0 0; padding-top: 22px; border-top: 1px solid var(--border); }
+    .toc a { color: #c6d8d7; text-decoration: none; font-size: .86rem; }
+    .toc a:hover { color: var(--accent); }
+    .section { padding-top: 35px; margin-top: 36px; border-top: 1px solid var(--border); scroll-margin-top: 20px; }
+    .section p, .section ul { color: #cedbd9; }
+    strong { color: #eef7ef; }
+    .callout { padding: 19px 22px; margin: 25px 0; background: linear-gradient(100deg, rgba(34,105,70,.18), rgba(125,155,55,.07)); border-left: 4px solid var(--accent); border-radius: 0 13px 13px 0; color: #e2eee7; }
+    .callout p { margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 18px; margin: 20px 0 5px; }
+    .grid figure { min-width: 0; }
+    .fullshot { margin: 19px 0 6px; }
+    .features { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 21px 0; }
+    .feature { border: 1px solid var(--border); border-radius: 13px; padding: 16px 17px; background: rgba(255,255,255,.025); }
+    .feature strong { display: block; color: #ecf5e9; margin-bottom: 3px; }
+    .feature span { display: block; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+    ul { margin: 14px 0 23px; padding-left: 22px; }
+    li { padding: 2px 0; }
+    li::marker { color: var(--accent); }
+    .download { margin: 40px 0 0; padding: 25px 25px 22px; background: linear-gradient(135deg, rgba(35,105,73,.22), rgba(125,155,55,.075)); border: 1px solid rgba(143,186,95,.38); border-radius: 19px; }
+    .download h2 { margin-top: 0; }
+    .download p { color: #d4e4db; }
+    .button { display: inline-block; padding: 12px 21px; background: var(--accent); border-radius: 11px; color: #101811; text-decoration: none; font-weight: 780; margin: 5px 0 11px; }
+    .button:hover { background: #c5ea7d; color: #101811; }
+    .filename { font-size: .87rem; color: var(--muted) !important; overflow-wrap: anywhere; }
+    .closing { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--border); color: #a6b8b3; text-align: center; font-size: .94rem; }
+    .closing strong { color: var(--accent); }
+    .note { color: var(--muted); font-size: .91rem; }
+    @media (max-width: 710px) {
+      .wrap { padding: 12px 10px 28px; }
+      article { border-radius: 17px; padding: 25px 17px 32px; }
+      .grid, .features { grid-template-columns: 1fr; }
+      .grid { gap: 22px; }
+      .section { padding-top: 28px; margin-top: 27px; }
+      .download { padding: 20px 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot img { transition: none; } }
+  
+    .video-frame { overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: #060b10; box-shadow: 0 10px 29px rgba(0,0,0,.20); }
+    .video-frame video { width: 100%; height: auto; aspect-ratio: 16/9; display: block; background: #060b10; }
+    .video-frame video:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .video-section { margin: 25px 0 24px; }
+    .video-section h2 { font-size: 1.3rem; }
+    .hash { display: block; padding: 12px 14px; margin: 7px 0 15px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); overflow-wrap: anywhere; color: var(--text); font-family: ui-monospace, monospace; font-size: .92rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<article>
+<header>
+  <p class="eyebrow">December 2, 2026 · Essora Linux</p>
+  <h1>Introducing <span>LUVAREK Desktop</span></h1>
+  <p class="lead">An independent desktop environment built from scratch in C++ and Qt6, now available to try in the Essora Eos Luvarek beta.</p>
+  <div class="meta" aria-label="Release details">
+    <span class="tag">LUVAREK 0.1.4-11</span>
+    <span class="tag">Essora Eos · Beta</span>
+    <span class="tag">Devuan Excalibur</span>
+    <span class="tag">64-bit</span>
+    <span class="tag">Qt6 / C++20</span>
+    <span class="tag">XLibre / X11</span>
+  </div>
+  <section class="video-section" aria-labelledby="video-title">
+    <h2 id="video-title">A tour of Luvarek — in English</h2>
+    <figure class="hero">
+      <div class="video-frame">
+        <video controls preload="none" playsinline aria-label="English video demonstration of Luvarek Desktop">
+          <source src="/blog/screenshots/luvarek/video/luvarek-en.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="/blog/screenshots/luvarek/video/luvarek-en.mp4">Open the MP4 video</a>.
+        </video>
+      </div>
+      <figcaption>This demonstration was recorded using Luvarek Studio, and the English narration was generated with its own Narrator tool. <a href="/blog/screenshots/luvarek/video/luvarek-en.mp4" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</figcaption>
+    </figure>
+  </section>
+  <nav class="toc" aria-label="In this article">
+    <a href="#project">The project</a><a href="#windows">Window management</a><a href="#appearance">Themes and appearance</a><a href="#panel">Panel and calendar</a><a href="#menus">Application menus</a><a href="#session">Desktop and session</a><a href="#rox">ROX-Filer2-Qt</a><a href="#studio">Luvarek Studio</a><a href="#other-distros">Other distributions</a><a href="#download">Download</a>
+  </nav>
+</header>
+<section class="section" id="project">
+<h2>Why I started working on Luvarek</h2>
+<p>For a long time I've wanted Essora to have its own desktop environment. I've worked on several window managers and the tools around them, but I wanted to try something different this time: build a desktop from the ground up, with its own window manager, panel, application menu and configuration center.</p>
+<p><strong>LUVAREK is an independent desktop environment developed by Essora Project.</strong> It is not a fork of Fluxbox, JWM, KDE or another desktop. The current implementation uses C++20, Qt6 and XCB, and runs on X11, including XLibre. Native Wayland support is not part of this release.</p>
+<p>One of the pieces I was missing was a file manager that could also handle the desktop. Developing ROX-Filer2-Qt gave me a way to bring file management, desktop icons, wallpaper and storage devices into the same desktop experience.</p>
+<div class="callout"><p>Luvarek began as a project for Essora, but I don't want it to be limited to Essora. I'd like it to be useful on other Linux distributions as well.</p></div>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/luvarek.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek desktop with its About window">
+        <img src="/blog/screenshots/luvarek/luvarek.png" alt="Luvarek desktop with its About window" width="1473" height="830" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Luvarek running on Essora Eos, with its About window and integrated desktop components.</figcaption>
+    </figure>
+<p>The beta ISO brings these pieces together in a bootable Essora Eos system based on Devuan Excalibur. This is still an early release, and there is plenty of work ahead. I wanted to share it now so people can try the desktop and tell me what works and what needs attention.</p>
+</section>
+<section class="section" id="windows">
+<h2>A window manager that is part of the desktop</h2>
+<p>Luvarek has its own window manager. You can arrange windows by dragging them to the edges or corners of the screen, using halves or quarters to work with several applications side by side. Virtual desktops make it easier to keep different tasks separate.</p>
+<p>Moving the pointer to the upper-left corner opens an overview of windows and workspaces. Instead of minimizing everything to find an application, you can see what is open and switch to it directly.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/snap.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Window and workspace overview showing several open applications">
+        <img src="/blog/screenshots/luvarek/snap.png" alt="Window and workspace overview showing several open applications" width="1477" height="828" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The window overview, with virtual desktops and previews of open windows.</figcaption>
+    </figure>
+<p>Window decorations, titlebar height, border size and keyboard shortcuts can be adjusted from Luvarek Config. The aim is to keep these everyday operations accessible without requiring manual edits to configuration files.</p>
+</section>
+<section class="section" id="appearance">
+<h2>Luvarek Config — themes and appearance</h2>
+<p><strong>Luvarek Config</strong> is the central place for desktop settings. It brings together global themes, appearance, windows, panel, menus, virtual desktops, widgets, Picom, autostart, notifications, screens and session options.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/about-luvarek-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: About page of Luvarek Config">
+        <img src="/blog/screenshots/luvarek/about-luvarek-config.png" alt="About page of Luvarek Config" width="1477" height="826" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The configuration center and its About page.</figcaption>
+    </figure>
+<h3>Global themes and individual settings</h3>
+<p>A global theme can change the desktop's overall appearance in one step. You can also choose which parts of a theme to apply and keep the settings you already like. If you prefer to customize individual components, the Appearance page lets you select Qt and GTK themes, icons, mouse pointers and cursor sizes, with previews to help you see the result.</p>
+<div class="grid">
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/global-theme.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Global theme gallery in Luvarek Config">
+        <img src="/blog/screenshots/luvarek/global-theme.png" alt="Global theme gallery in Luvarek Config" width="1468" height="831" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Choose a global theme and which parts of it to apply.</figcaption>
+    </figure>
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/apparence.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Appearance settings and a preview of Qt controls">
+        <img src="/blog/screenshots/luvarek/apparence.png" alt="Appearance settings and a preview of Qt controls" width="1480" height="820" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Fine-tune Qt and GTK appearance, icons and mouse pointers.</figcaption>
+    </figure>
+</div>
+<p>I've also developed a separate tool called <a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">Luvarek Theme Creator</a>. It can import colors from an existing GTK3 theme and use them as a starting point for a matching Qt6 palette. This is particularly useful when adapting Luvarek to the appearance of another distribution.</p>
+</section>
+<section class="section" id="panel">
+<h2>A panel you can make your own</h2>
+<p>The panel can be placed at the top or bottom of the screen, with adjustable width, height, alignment and icon sizes. The menu button can use a logo, text or both, and its icon can be sized independently of the other panel icons.</p>
+<p>Open applications can be represented by icons alone or by icons with their names. Launchers and panel components can be arranged to suit the way you work. The panel also brings together the system tray, clock, virtual desktops and application tasks.</p>
+<div class="grid">
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/config-panel.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Panel settings showing a visual panel preview and size controls">
+        <img src="/blog/screenshots/luvarek/config-panel.png" alt="Panel settings showing a visual panel preview and size controls" width="1464" height="830" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Panel placement, dimensions and icon sizing.</figcaption>
+    </figure>
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/panel-app.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Panel settings showing component and application launcher options">
+        <img src="/blog/screenshots/luvarek/panel-app.png" alt="Panel settings showing component and application launcher options" width="1465" height="829" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Organize the launchers and choose which panel components are visible.</figcaption>
+    </figure>
+</div>
+<h3>Calendar and news</h3>
+<p>Clicking the clock opens a calendar that can also display Google News headlines. The news region and heading are configurable, so another distribution can use its own name instead of Essora. The news feed requires an internet connection.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/google-calendario.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Calendar and news options alongside the open calendar">
+        <img src="/blog/screenshots/luvarek/google-calendario.png" alt="Calendar and news options alongside the open calendar" width="1471" height="832" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Calendar and configurable news integration.</figcaption>
+    </figure>
+<p>Volume controls and clipboard history are also configurable. Clipboard history is optional and can be enabled when it is useful.</p>
+</section>
+<section class="section" id="menus">
+<h2>Different application menus for different ways of working</h2>
+<p>I didn't want to restrict the desktop to one menu layout. Luvarek now includes a visual gallery of 17 built-in menu presets, including compact and classic layouts, a Windows-inspired Start menu and a redesigned Panoramic menu.</p>
+<p>Search, categories, favorites and application shortcuts are available in the menu layouts that support them. Menu dimensions and icon sizes can be adjusted independently, and the visual gallery lets you choose a design without having to launch every menu just to see how it looks.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/menu.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Application menu open on the Essora desktop">
+        <img src="/blog/screenshots/luvarek/menu.png" alt="Application menu open on the Essora desktop" width="1474" height="827" loading="lazy" decoding="async">
+      </a>
+      <figcaption>An example of the Luvarek application menu on the desktop.</figcaption>
+    </figure><div class="grid">
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/menu-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Menu preset gallery in the configuration center">
+        <img src="/blog/screenshots/luvarek/menu-config.png" alt="Menu preset gallery in the configuration center" width="1474" height="827" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Choose among the built-in menu designs.</figcaption>
+    </figure>
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/menu-windows.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Windows-inspired application menu open over settings">
+        <img src="/blog/screenshots/luvarek/menu-windows.png" alt="Windows-inspired application menu open over settings" width="1475" height="827" loading="lazy" decoding="async">
+      </a>
+      <figcaption>A Start-style layout with favorites and recommended shortcuts.</figcaption>
+    </figure>
+</div><figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/menu-panoramic.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Panoramic application menu with categories and sidebar">
+        <img src="/blog/screenshots/luvarek/menu-panoramic.png" alt="Panoramic application menu with categories and sidebar" width="1465" height="831" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The Panoramic layout, with application tiles and a sidebar for search, clock and places.</figcaption>
+    </figure>
+<p>You can change the menu without replacing the rest of your desktop. The idea is to give users a choice rather than decide which layout everyone should use.</p>
+</section>
+<section class="section" id="session">
+<h2>Widgets, monitors and everyday session controls</h2>
+<p>Luvarek includes a configurable desktop widget that can display the time, date, processor and memory usage, and optional local weather. You can choose a design, position it on the desktop and customize its colors. Weather updates require a network connection.</p>
+<p>Picom is integrated as an optional X11 compositor for effects such as shadows and rounded corners. Both the widget and Picom can be disabled from the configuration center. I want users to be able to keep only the features they need.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/widgets.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Desktop widget configuration and live desktop widget">
+        <img src="/blog/screenshots/luvarek/widgets.png" alt="Desktop widget configuration and live desktop widget" width="1475" height="823" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Widget settings, including presets, placement and colors.</figcaption>
+    </figure>
+<p>The configuration center also includes monitor arrangement, resolution, refresh rate and orientation, startup applications, notifications and Do Not Disturb, screen locking and power-related settings. Two virtual desktops are configured by default, and the number can be changed.</p>
+<div class="grid">
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/monitor-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Screen configuration with monitor layout and display settings">
+        <img src="/blog/screenshots/luvarek/monitor-config.png" alt="Screen configuration with monitor layout and display settings" width="1472" height="833" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Monitor settings for single- or multi-screen setups.</figcaption>
+    </figure>
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/notifi-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Notification appearance and behavior configuration">
+        <img src="/blog/screenshots/luvarek/notifi-config.png" alt="Notification appearance and behavior configuration" width="1461" height="829" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Customize notification appearance, location and duration.</figcaption>
+    </figure>
+</div><figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/lock-screen.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Lock, power and keyboard settings">
+        <img src="/blog/screenshots/luvarek/lock-screen.png" alt="Lock, power and keyboard settings" width="1469" height="815" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Configure inactivity, screen locking and related session options.</figcaption>
+    </figure>
+<h3>Closing the session</h3><p>The logout screen can use the current wallpaper or a separate image with adjustable dimming. It provides the session and power actions in a consistent interface.</p>
+<div class="grid">
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/logout-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Logout appearance settings with a preview">
+        <img src="/blog/screenshots/luvarek/logout-config.png" alt="Logout appearance settings with a preview" width="1469" height="826" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Customize the logout screen background.</figcaption>
+    </figure>
+<figure>
+      <a class="shot" href="/blog/screenshots/luvarek/logout.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek logout dialog on the desktop">
+        <img src="/blog/screenshots/luvarek/logout.png" alt="Luvarek logout dialog on the desktop" width="1474" height="835" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The session and power dialog.</figcaption>
+    </figure>
+</div>
+</section>
+<section class="section" id="rox">
+<h2>ROX-Filer2-Qt — an important part of Luvarek</h2>
+<p><a href="https://github.com/josejp2424/Rox-Filer2-QT" target="_blank" rel="noopener noreferrer"><strong>ROX-Filer2-Qt</strong></a> is developed separately from Luvarek, but it plays an important role in the desktop. It handles file management, wallpaper, desktop shortcuts and storage devices.</p>
+<p>It can display mounted drives and partitions directly on the desktop, with controls to unmount them. You can adjust the layout of drive icons, select a wallpaper from the gallery and choose which desktop shortcuts are visible. Its Qt6 interface is designed to follow the selected desktop palette and icon theme.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/roxfiler-qt.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: ROX-Filer2-Qt file manager and About dialog">
+        <img src="/blog/screenshots/luvarek/roxfiler-qt.png" alt="ROX-Filer2-Qt file manager and About dialog" width="1473" height="828" loading="lazy" decoding="async">
+      </a>
+      <figcaption>ROX-Filer2-Qt, the file manager and desktop integration component.</figcaption>
+    </figure>
+<p>Keeping ROX-Filer2-Qt in its own repository also means it can be developed and used separately from Luvarek.</p>
+</section>
+<section class="section" id="studio">
+<h2>Luvarek Studio — screenshots, recording and narration</h2>
+<p>While working on the desktop I also wanted a simple way to record demonstrations of it. That led to <strong>Luvarek Studio</strong>, a Qt6 interface bringing three tools together: screenshots, desktop recording and video narration.</p>
+<h3>Screenshots</h3><p>Capture the whole screen, a window or a selected area, with options for a delay, preview, saving in PNG format and copying to the clipboard. Keyboard shortcuts are available too, including Print Screen.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/screenshot.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek Studio screenshot tab showing capture controls and preview area">
+        <img src="/blog/screenshots/luvarek/screenshot.png" alt="Luvarek Studio screenshot tab showing capture controls and preview area" width="1466" height="828" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The screenshot tool in Luvarek Studio.</figcaption>
+    </figure>
+<h3>Screen recording</h3><p>The recorder uses FFmpeg and supports recording the X11 desktop or a selected monitor. You can choose the frame rate, quality, output format, cursor visibility and whether to include system audio. Recordings can be passed directly to Narrator.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/screenshot-video.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek Studio recording interface with resolution, format and recording controls">
+        <img src="/blog/screenshots/luvarek/screenshot-video.png" alt="Luvarek Studio recording interface with resolution, format and recording controls" width="1475" height="826" loading="lazy" decoding="async">
+      </a>
+      <figcaption>The desktop recorder and its recording options.</figcaption>
+    </figure>
+<h3>Video Narrator</h3><p>Narrator 0.3.4 lets you add spoken narration to an existing video. Its timeline supports multiple narration segments, editable start times, audio waveforms, video preview and export. It can divide long Edge TTS requests into smaller blocks and join their audio automatically.</p>
+<p>Edge TTS is optional and uses an online service; its availability can vary by voice. Piper and eSpeak NG are optional alternatives. FFmpeg handles audio rendering and recording. The desktop itself does not depend on an online speech service.</p>
+<figure class="fullshot">
+      <a class="shot" href="/blog/screenshots/luvarek/screenshot-narrator.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Luvarek Video Narrator with script and voice settings and timeline">
+        <img src="/blog/screenshots/luvarek/screenshot-narrator.png" alt="Luvarek Video Narrator with script and voice settings and timeline" width="1478" height="834" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Narrator: video preview, script, voice settings and the narration timeline.</figcaption>
+    </figure>
+<div class="callout"><p>The video at the beginning of this article is an example of the workflow: I recorded it with Luvarek Studio and generated the narration using the same tools.</p></div>
+</section>
+<section class="section" id="other-distros">
+<h2>Luvarek outside Essora</h2>
+<p>One of the things I'm most curious about is how Luvarek behaves on other Linux systems. Sofiya from the Puppy Linux community has already shared screenshots of it running on Manjaro with Qt 6.12.0. It was really nice to see the desktop running outside my own distribution.</p>
+<p>There is also interest in bringing Luvarek to Void Linux and KLV. I've been talking with rockedge and Sofiya about this. Native Void packaging is still a work in progress, and I'd like to learn from developers who have more experience with that system.</p>
+<p>The source includes a dependency helper for Essora, Debian, Devuan and Void Linux. Essora can use its own Qt6 SDK, while other distributions can build against their native Qt6 libraries. This does not mean every distribution has been fully tested yet.</p>
+<div class="project-links"><a href="https://github.com/josejp2424/luvarek-desktop" target="_blank" rel="noopener noreferrer">Luvarek Desktop source on GitHub</a><a href="https://github.com/josejp2424/Rox-Filer2-QT" target="_blank" rel="noopener noreferrer">ROX-Filer2-Qt</a><a href="https://github.com/josejp2424/Luvarek-Theme-Creator" target="_blank" rel="noopener noreferrer">Theme Creator</a><a href="https://forum.puppylinux.com/viewtopic.php?p=181035#p181035" target="_blank" rel="noopener noreferrer">Sofiya's forum post</a></div>
+</section>
+<section class="section" id="download">
+<h2>Try Essora Eos Luvarek Beta</h2>
+<p>This ISO is a chance to explore Luvarek as part of a complete Essora Eos system. It is a beta, not a finished desktop release. If you try it, I'd be interested in hearing about how it works on your hardware, what you like and what you think could be improved.</p>
+<p>For me, this is the beginning of a new direction for Essora, and also a separate desktop project that I hope can grow beyond Essora itself.</p>
+<div class="download">
+  <h2>Download Essora Eos Luvarek Beta</h2>
+  <p>Devuan Excalibur-based · 64-bit · XLibre / X11 · December 2, 2026</p>
+  <a class="button" href="https://sourceforge.net/projects/essora/files/Excalibur/Essora_Eos_Luvarek_beta-20261202_0158.iso" target="_blank" rel="noopener noreferrer">Download the ISO from SourceForge</a>
+  <p class="filename">Essora_Eos_Luvarek_beta-20261202_0158.iso</p>
+  <p><strong>MD5 checksum</strong></p>
+  <code class="hash">3c9134cd0e0795a4304ecbdc413c92e0</code>
+  <p class="note">You can compare this checksum against the downloaded ISO using <code>md5sum</code>. It is provided to check the integrity of the download, not as a cryptographic signature.</p>
+  <p class="note">As this is a beta, I recommend testing it before using it as your main system and keeping backups of important files.</p>
+</div>
+</section>
+<footer class="closing">
+  <p><strong>Essora</strong> · Freedom to Create. Freedom to Explore.</p>
+  <p>Follow the project at <a href="https://essora.org/" target="_blank" rel="noopener noreferrer">essora.org</a> or on <a href="https://distrowatch.com/table.php?distribution=essora" target="_blank" rel="noopener noreferrer">DistroWatch</a>.</p>
+</footer>
+</article>
+</div>
+</body>
+</html>
